@@ -338,7 +338,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.7rem 1.6rem;
+    padding: 0.85rem 1.6rem;
     font-family: 'Inconsolata', monospace;
     font-size: 0.7rem;
     letter-spacing: 0.16em;
@@ -444,13 +444,51 @@
   /* =============================================
      HAMBURGER MENU
   ============================================= */
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .nav-preorder {
+    display: inline-block;
+    padding: 0.5rem 1.2rem;
+    background: #4a95ab;
+    color: #04081c;
+    font-family: 'Inconsolata', monospace;
+    font-size: 0.68rem;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    animation: navPreorderPulse 2.2s ease-in-out infinite;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .nav-preorder:hover {
+    background: #7fc0d3;
+    transform: translateY(-1px);
+  }
+
+  @keyframes navPreorderPulse {
+    0% { box-shadow: 0 0 0 0 rgba(74,149,171,0.55), 0 0 10px rgba(74,149,171,0.65); }
+    70% { box-shadow: 0 0 0 9px rgba(74,149,171,0), 0 0 10px rgba(74,149,171,0.65); }
+    100% { box-shadow: 0 0 0 0 rgba(74,149,171,0), 0 0 10px rgba(74,149,171,0.65); }
+  }
+
+  @media (max-width: 560px) {
+    .nav-preorder { padding: 0.5rem 0.9rem; font-size: 0.62rem; margin-right: 0.75rem; }
+  }
+
   .nav-hamburger {
     display: none;
     flex-direction: column;
+    align-items: center;
     justify-content: center;
     gap: 5px;
-    width: 32px;
-    height: 32px;
+    width: 44px;
+    height: 44px;
     cursor: pointer;
     background: none;
     border: none;
@@ -460,7 +498,7 @@
 
   .nav-hamburger span {
     display: block;
-    width: 100%;
+    width: 22px;
     height: 1px;
     background: var(--ink);
     transition: transform 0.3s ease, opacity 0.3s ease;
@@ -507,6 +545,8 @@
   ============================================= */
   @media (max-width: 1024px) {
     nav { padding: 0 2.5rem; }
+    .nav-hamburger { display: flex; }
+    .nav-links { display: none !important; }
     .hero { grid-template-columns: 1fr; min-height: auto; }
     .hero-left { padding: 6rem 2.5rem 3.5rem; min-height: 60vh; }
     .hero-right { padding: 3rem 2.5rem 4rem; }
@@ -527,8 +567,6 @@
   ============================================= */
   @media (max-width: 767px) {
     nav { padding: 0 1.5rem; }
-    .nav-hamburger { display: flex; }
-    .nav-links { display: none !important; }
     .hero { grid-template-columns: 1fr; }
     .hero-left { padding: 5rem 1.5rem 3rem; min-height: auto; }
     .hero-name { font-size: clamp(2.8rem, 12vw, 4rem); }
@@ -548,7 +586,7 @@
     .speaking-section { padding: 3rem 1.5rem; flex-direction: column; gap: 2rem; }
     .speaking-heading { font-size: 1.8rem; }
     footer { padding: 2.5rem 1.5rem; }
-    .footer-nav { gap: 0.5rem 1.25rem; }
+    .footer-nav { gap: 1rem 1.25rem; }
   }
 
   @media (max-width: 1024px) {
@@ -598,13 +636,20 @@
     .book-synopsis-source { font-size: 0.62rem; letter-spacing: 0.07em; }
   }
 
+
+  @media (max-width: 480px) {
+    #contactModal > div { padding: 1.75rem !important; }
+  }
 </style>
 </head>
 <body>
 
 <!-- NAV -->
 <nav>
-  <a href="index.html" class="nav-logo">Howard W. French</a>
+  <div class="nav-left">
+    <a href="index.html" class="nav-logo">Howard W. French</a>
+    <a href="the-jungles.html" class="nav-preorder">Pre-order</a>
+  </div>
   <ul class="nav-links">
     <li><a href="howard-french-about.html">About</a></li>
     <li><a href="howard-french-books.html" class="active">Shop</a></li>

@@ -205,6 +205,43 @@
     color: var(--mid);
   }
 
+  /* STATEMENT */
+  .statement-section {
+    padding: 6rem 5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .statement-inner {
+    max-width: 780px;
+  }
+
+  .statement-lead {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-weight: 400;
+    font-size: 1.3rem;
+    line-height: 1.65;
+    color: var(--ink);
+    margin-bottom: 2rem;
+  }
+
+  .statement-inner p {
+    font-size: 1rem;
+    line-height: 1.95;
+    color: #3a3632;
+    margin-bottom: 1.5rem;
+  }
+
+  .statement-inner p:last-child { margin-bottom: 0; }
+
+  .statement-byline {
+    margin-top: 2.25rem;
+    font-family: 'Inconsolata', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
   /* TIMELINE */
   .timeline-section {
     padding: 6rem 5rem;
@@ -218,13 +255,14 @@
     color: var(--ink);
     margin-bottom: 3.5rem;
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
-    gap: 1.5rem;
+    gap: 1rem 1.5rem;
   }
 
   .section-heading::after {
     content: '';
-    flex: 1;
+    flex: 1 1 60px;
     height: 1px;
     background: var(--rule);
   }
@@ -239,7 +277,7 @@
   .timeline::before {
     content: '';
     position: absolute;
-    left: 90px;
+    left: 104px;
     top: 8px;
     bottom: 8px;
     width: 1px;
@@ -248,7 +286,7 @@
 
   .timeline-item {
     display: grid;
-    grid-template-columns: 90px 1fr;
+    grid-template-columns: 104px 1fr;
     gap: 2.5rem;
     padding: 1.75rem 0;
     border-bottom: 1px solid rgba(212,205,195,0.4);
@@ -260,11 +298,12 @@
   .timeline-year {
     font-family: 'Inconsolata', monospace;
     font-size: 0.72rem;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.02em;
     color: var(--gold);
     padding-top: 0.2rem;
     text-align: right;
-    padding-right: 2rem;
+    padding-right: 1.5rem;
+    white-space: nowrap;
     position: relative;
   }
 
@@ -463,20 +502,58 @@
     .nav-links { gap: 1.2rem; }
     .page-header, .intro-split, .timeline-section, .honors-section, .press-section { padding-left: 1.5rem; padding-right: 1.5rem; }
     .press-grid { grid-template-columns: 1fr; }
-    .timeline::before { left: 70px; }
-    .timeline-item { grid-template-columns: 70px 1fr; }
+    .timeline::before { left: 82px; }
+    .timeline-item { grid-template-columns: 82px 1fr; }
   }
 
   /* =============================================
      HAMBURGER MENU
   ============================================= */
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .nav-preorder {
+    display: inline-block;
+    padding: 0.5rem 1.2rem;
+    background: #4a95ab;
+    color: #04081c;
+    font-family: 'Inconsolata', monospace;
+    font-size: 0.68rem;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    animation: navPreorderPulse 2.2s ease-in-out infinite;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .nav-preorder:hover {
+    background: #7fc0d3;
+    transform: translateY(-1px);
+  }
+
+  @keyframes navPreorderPulse {
+    0% { box-shadow: 0 0 0 0 rgba(74,149,171,0.55), 0 0 10px rgba(74,149,171,0.65); }
+    70% { box-shadow: 0 0 0 9px rgba(74,149,171,0), 0 0 10px rgba(74,149,171,0.65); }
+    100% { box-shadow: 0 0 0 0 rgba(74,149,171,0), 0 0 10px rgba(74,149,171,0.65); }
+  }
+
+  @media (max-width: 560px) {
+    .nav-preorder { padding: 0.5rem 0.9rem; font-size: 0.62rem; margin-right: 0.75rem; }
+  }
+
   .nav-hamburger {
     display: none;
     flex-direction: column;
+    align-items: center;
     justify-content: center;
     gap: 5px;
-    width: 32px;
-    height: 32px;
+    width: 44px;
+    height: 44px;
     cursor: pointer;
     background: none;
     border: none;
@@ -486,7 +563,7 @@
 
   .nav-hamburger span {
     display: block;
-    width: 100%;
+    width: 22px;
     height: 1px;
     background: var(--ink);
     transition: transform 0.3s ease, opacity 0.3s ease;
@@ -533,6 +610,8 @@
   ============================================= */
   @media (max-width: 1024px) {
     nav { padding: 0 2.5rem; }
+    .nav-hamburger { display: flex; }
+    .nav-links { display: none !important; }
     .hero { grid-template-columns: 1fr; min-height: auto; }
     .hero-left { padding: 6rem 2.5rem 3.5rem; min-height: 60vh; }
     .hero-right { padding: 3rem 2.5rem 4rem; }
@@ -553,8 +632,6 @@
   ============================================= */
   @media (max-width: 767px) {
     nav { padding: 0 1.5rem; }
-    .nav-hamburger { display: flex; }
-    .nav-links { display: none !important; }
     .hero { grid-template-columns: 1fr; }
     .hero-left { padding: 5rem 1.5rem 3rem; min-height: auto; }
     .hero-name { font-size: clamp(2.8rem, 12vw, 4rem); }
@@ -574,7 +651,7 @@
     .speaking-section { padding: 3rem 1.5rem; flex-direction: column; gap: 2rem; }
     .speaking-heading { font-size: 1.8rem; }
     footer { padding: 2.5rem 1.5rem; }
-    .footer-nav { gap: 0.5rem 1.25rem; }
+    .footer-nav { gap: 1rem 1.25rem; }
   }
 
   @media (max-width: 1024px) {
@@ -589,24 +666,31 @@
     .intro-split { padding: 3rem 1.5rem; gap: 2rem; }
     .intro-photo-wrap { max-width: 240px; }
     .timeline-section, .honors-section, .press-section { padding: 3rem 1.5rem; }
-    .timeline::before { left: 60px; }
-    .timeline-item { grid-template-columns: 60px 1fr; gap: 1.5rem; }
+    .timeline::before { left: 82px; }
+    .timeline-item { grid-template-columns: 82px 1fr; gap: 1.25rem; }
     .press-grid { grid-template-columns: 1fr; }
     .honors-grid { grid-template-columns: 1fr; }
     .page-header { padding: 7rem 1.5rem 3rem; }
     footer { padding: 2.5rem 1.5rem; }
   
-    .timeline-year { font-size: 0.75rem; }
+    .timeline-year { font-size: 0.68rem; letter-spacing: 0; padding-right: 0.85rem; }
     .about-photo-frame { max-width: 240px; margin: 0 auto; }
   }
 
+
+  @media (max-width: 480px) {
+    #contactModal > div { padding: 1.75rem !important; }
+  }
 </style>
 </head>
 <body>
 
 <!-- NAV -->
 <nav>
-  <a href="index.html" class="nav-logo">Howard W. French</a>
+  <div class="nav-left">
+    <a href="index.html" class="nav-logo">Howard W. French</a>
+    <a href="the-jungles.html" class="nav-preorder">Pre-order</a>
+  </div>
   <ul class="nav-links">
     <li><a href="#" class="active">About</a></li>
     <li><a href="index.html#books">Books</a></li>
@@ -657,6 +741,20 @@
       <span class="lang-tag">Spanish</span>
       <span class="lang-tag">Japanese</span>
     </div>
+  </div>
+</section>
+
+<!-- STATEMENT -->
+<section class="statement-section">
+  <h2 class="section-heading reveal">In His Own Words</h2>
+  <div class="statement-inner reveal">
+    <p class="statement-lead">I have spent most of my working life trying to understand two things: how the modern world was actually made, and why some of the people most deeply responsible for making it have been so systematically written out of the story.</p>
+    <p>That question took me to West and Central Africa, first as a young freelance reporter, and then as a New York Times bureau chief across Latin America and the Caribbean, Africa again, and Asia. This motivation drove me as I left daily journalism to pursue the writing of history at book length. At bottom, though, the reporting and the history have felt like elements of the same project to me, pursued through different means.</p>
+    <p>Over five decades of work that has brought me to every continent, I have covered wars, revolutions, the aftermath of apartheid and the travails of political and economic democracy in Africa, the most rapid phase of China&rsquo;s rise, and the long, unfinished reckoning with the legacy of European expansion in the world. That work produced six books.</p>
+    <p>Born in Blackness argues that Africa and its peoples, trafficked across the Atlantic, were the hidden engines of modernity. The Second Emancipation recovers the world-historical significance of Kwame Nkrumah and the moment of African independence. Everything Under the Heavens is an exploration of China&rsquo;s deep past which seeks to help us understand that country better by exploring how it has understood and exercised its power over the ages. China&rsquo;s Second Continent is a book of deep reportage about the rapidly growing numbers of Chinese migrants to Africa in this century, as China began to embrace a continent the West had turned its back to. My first book, A Continent for the Taking, is a work of reportage and memoir of my years covering Africa in the 1990s for The New York Times. A sixth book, Disappearing Shanghai, is something different: a documentary photographer&rsquo;s record of a city caught between two worlds, portrayed with a camera as the wrecking balls for an older Shanghai arrived.</p>
+    <p>My first book about the United States, The Jungles &mdash; forthcoming from Liveright (W. W. Norton) in February 2027 &mdash; asks the same questions, only closer to home: what was destroyed when Robert Moses oversaw the erasure of the Black neighborhood that made Thelonious Monk, and what does this erasure tell us about America&rsquo;s cultural values and the way it writes its own history?</p>
+    <p>I write a weekly column on global affairs for Foreign Policy and contribute frequently to the New York Review of Books. I am a professor at the Columbia University Graduate School of Journalism, where I try to pass on what five decades of experience have taught me about reporting and writing.</p>
+    <div class="statement-byline">&mdash; Howard W. French</div>
   </div>
 </section>
 

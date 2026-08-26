@@ -129,6 +129,132 @@
     animation: fadeUp 0.8s ease forwards 0.6s;
   }
 
+  /* SPEAKING TOPICS */
+  .talks-section {
+    padding: 5rem 5rem 5.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .talks-intro {
+    max-width: 760px;
+    margin-bottom: 4rem;
+  }
+
+  .talks-statement {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(1.6rem, 2.6vw, 2.15rem);
+    line-height: 1.4;
+    color: var(--ink);
+    margin-bottom: 1.75rem;
+  }
+
+  .talks-intro p {
+    font-size: 1rem;
+    line-height: 1.95;
+    color: #3a3632;
+    margin-bottom: 1.25rem;
+  }
+
+  .talks-intro p:last-child { margin-bottom: 0; }
+
+  .talks-label {
+    font-family: 'Inconsolata', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .talks-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem 3.5rem;
+  }
+
+  .talk-item {
+    border-top: 1px solid var(--rule);
+    padding-top: 1.75rem;
+  }
+
+  .talk-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: 1.5rem;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+  }
+
+  .talk-sub {
+    font-family: 'Inconsolata', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    line-height: 1.5;
+  }
+
+  .talk-item p:not(.talk-sub) {
+    font-size: 0.96rem;
+    line-height: 1.85;
+    color: #3a3632;
+  }
+
+  .talk-item em { font-style: italic; color: var(--ink); }
+
+  .talks-policy {
+    margin-top: 4rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .talks-policy p {
+    max-width: 560px;
+    font-size: 0.92rem;
+    line-height: 1.75;
+    color: var(--mid);
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .talks-inquire {
+    display: inline-block;
+    padding: 0.9rem 2rem;
+    background: var(--ink);
+    color: var(--cream);
+    font-family: 'Inconsolata', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s;
+  }
+
+  .talks-inquire:hover { background: var(--rust); }
+
+  @media (max-width: 1024px) {
+    .talks-section { padding: 4rem 2.5rem 4.5rem; }
+  }
+
+  @media (max-width: 767px) {
+    .talks-section { padding: 3rem 1.5rem 3.5rem; }
+    .talks-list { grid-template-columns: 1fr; gap: 2.25rem; }
+    .talks-policy { flex-direction: column; align-items: flex-start; }
+  }
+
   /* FILTER BAR */
   .filter-bar {
     padding: 1.5rem 5rem;
@@ -156,7 +282,7 @@
     font-size: 0.68rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    padding: 0.35rem 1rem;
+    padding: 0.65rem 1.1rem;
     border: 1px solid var(--rule);
     background: none;
     color: var(--mid);
@@ -466,13 +592,51 @@
   /* =============================================
      HAMBURGER MENU
   ============================================= */
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .nav-preorder {
+    display: inline-block;
+    padding: 0.5rem 1.2rem;
+    background: #4a95ab;
+    color: #04081c;
+    font-family: 'Inconsolata', monospace;
+    font-size: 0.68rem;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    animation: navPreorderPulse 2.2s ease-in-out infinite;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .nav-preorder:hover {
+    background: #7fc0d3;
+    transform: translateY(-1px);
+  }
+
+  @keyframes navPreorderPulse {
+    0% { box-shadow: 0 0 0 0 rgba(74,149,171,0.55), 0 0 10px rgba(74,149,171,0.65); }
+    70% { box-shadow: 0 0 0 9px rgba(74,149,171,0), 0 0 10px rgba(74,149,171,0.65); }
+    100% { box-shadow: 0 0 0 0 rgba(74,149,171,0), 0 0 10px rgba(74,149,171,0.65); }
+  }
+
+  @media (max-width: 560px) {
+    .nav-preorder { padding: 0.5rem 0.9rem; font-size: 0.62rem; margin-right: 0.75rem; }
+  }
+
   .nav-hamburger {
     display: none;
     flex-direction: column;
+    align-items: center;
     justify-content: center;
     gap: 5px;
-    width: 32px;
-    height: 32px;
+    width: 44px;
+    height: 44px;
     cursor: pointer;
     background: none;
     border: none;
@@ -482,7 +646,7 @@
 
   .nav-hamburger span {
     display: block;
-    width: 100%;
+    width: 22px;
     height: 1px;
     background: var(--ink);
     transition: transform 0.3s ease, opacity 0.3s ease;
@@ -529,6 +693,8 @@
   ============================================= */
   @media (max-width: 1024px) {
     nav { padding: 0 2.5rem; }
+    .nav-hamburger { display: flex; }
+    .nav-links { display: none !important; }
     .hero { grid-template-columns: 1fr; min-height: auto; }
     .hero-left { padding: 6rem 2.5rem 3.5rem; min-height: 60vh; }
     .hero-right { padding: 3rem 2.5rem 4rem; }
@@ -549,8 +715,6 @@
   ============================================= */
   @media (max-width: 767px) {
     nav { padding: 0 1.5rem; }
-    .nav-hamburger { display: flex; }
-    .nav-links { display: none !important; }
     .hero { grid-template-columns: 1fr; }
     .hero-left { padding: 5rem 1.5rem 3rem; min-height: auto; }
     .hero-name { font-size: clamp(2.8rem, 12vw, 4rem); }
@@ -570,7 +734,7 @@
     .speaking-section { padding: 3rem 1.5rem; flex-direction: column; gap: 2rem; }
     .speaking-heading { font-size: 1.8rem; }
     footer { padding: 2.5rem 1.5rem; }
-    .footer-nav { gap: 0.5rem 1.25rem; }
+    .footer-nav { gap: 1rem 1.25rem; }
   }
 
   @media (max-width: 1024px) {
@@ -586,13 +750,20 @@
     .filter-bar { padding: 1rem 1.5rem; overflow-x: auto; }
   }
 
+
+  @media (max-width: 480px) {
+    #contactModal > div { padding: 1.75rem !important; }
+  }
 </style>
 </head>
 <body>
 
 <!-- NAV -->
 <nav>
-  <a href="index.html" class="nav-logo">Howard W. French</a>
+  <div class="nav-left">
+    <a href="index.html" class="nav-logo">Howard W. French</a>
+    <a href="the-jungles.html" class="nav-preorder">Pre-order</a>
+  </div>
   <ul class="nav-links">
     <li><a href="howard-french-about.html">About</a></li>
     <li><a href="index.html#books">Books</a></li>
@@ -622,6 +793,48 @@
   <h1>Public <em>Speaking</em></h1>
   <p class="page-header-sub">Lectures, panel discussions, interviews, and conversations on Howard's work involving Africa, Asia, global history and journalism. Click any video to watch.</p>
 </header>
+
+<!-- SPEAKING TOPICS -->
+<section class="talks-section">
+  <div class="talks-intro">
+    <p class="talks-statement">Rethinking how the modern world was made.</p>
+    <p>History is anything but a settled matter. The questions I have pursued across five decades of reporting and writing &mdash; about Africa&rsquo;s centrality to the modern world, about China&rsquo;s ambitions, about race and power, about who gets to tell the story, about the debts American culture owes to Black Americans &mdash; remain urgently unresolved. I bring questions like these to audiences as arguments to be engaged with, not merely as conclusions to be received.</p>
+    <p>Drawing on my books about Africa, Asia, the African diaspora, and American culture, and on decades of firsthand reporting around the world, I approach these subjects as both a reporter and a historian. My talks connect what I have witnessed in the field with what I have learned from the archive, asking how power works, how societies remember and forget, what gets erased, and how the stories we inherit shape the world we see.</p>
+  </div>
+
+  <div class="talks-label">What I Speak About</div>
+
+  <div class="talks-list">
+    <div class="talk-item">
+      <h3 class="talk-title">San Juan Hill, or the Jungles</h3>
+      <p class="talk-sub">The neighborhood that made Thelonious Monk &mdash; and what its erasure tells us about America</p>
+      <p>Before New York built its shrine to &ldquo;high culture,&rdquo; Lincoln Center, there was San Juan Hill: twelve blocks of densely alive Black community, one of the most creatively fertile neighborhoods in American cultural history. Thelonious Monk grew up there. Robert Moses tore it down. This talk draws on <em>The Jungles</em> to ask what was lost, who decided it was expendable, and what the erasure of San Juan Hill reveals about the way America has long written its own story.</p>
+    </div>
+
+    <div class="talk-item">
+      <h3 class="talk-title">How Africa Drove the Making of the Modern World</h3>
+      <p class="talk-sub">And what that means for how we read the present</p>
+      <p>The standard story of modernity begins almost exclusively in Europe, and it is wrong. Africa and the commerce in Black bodies across the Atlantic were the hidden engines of European expansion, global capitalism, and the invention of the West. This talk draws on <em>Born in Blackness</em> to make that case &mdash; and to ask what it means that we have marginalized or excluded Africa from the story for so long.</p>
+    </div>
+
+    <div class="talk-item">
+      <h3 class="talk-title">The Long Arc of Black Emancipation</h3>
+      <p class="talk-sub">From the age of revolutions to the unfinished present</p>
+      <p>From the Haitian Revolution to Kwame Nkrumah and the fight for independence in Africa and civil rights in America, the struggle for Black freedom has been one of the great driving forces in modern history, as well as one of the least understood. This talk draws on <em>The Second Emancipation</em> and <em>Born in Blackness</em> to trace that arc and to explore where it leads.</p>
+    </div>
+
+    <div class="talk-item">
+      <h3 class="talk-title">China&rsquo;s Return to Asian Dominance</h3>
+      <p class="talk-sub">Historical roots, present ambitions, and what the West keeps misreading</p>
+      <p>China&rsquo;s rise is not an anomaly. It is a restoration. Drawing on <em>Everything Under the Heavens</em> and over a decade of reporting from across Asia, this talk places Beijing&rsquo;s current ambitions in the long sweep of Chinese history &mdash; and explains why Western policymakers keep being surprised by a country that has been telling us, quite often explicitly, how it sees its interests and its place in the world.</p>
+    </div>
+  </div>
+
+  <div class="talks-policy">
+    <p>I do not do unpaid speaking appearances or writing. If you are interested in inviting my participation or contribution, please specify the length, format, date, and fee associated with your invitation in your initial correspondence.</p>
+    <button onclick="document.getElementById('contactModal').style.display='flex'" class="talks-inquire">Inquire About Speaking</button>
+  </div>
+</section>
 
 <!-- FILTER BAR -->
 <div class="filter-bar">
