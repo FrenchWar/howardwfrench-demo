@@ -10,13 +10,16 @@
 <style>
   :root {
     --ink: #1a1714;
-    --cream: #f5f0e8;
-    --warm-white: #faf8f4;
+    --cream: #dfe4e1;
+    --warm-white: #eef1ef;
     --gold: #9a7d4a;
     --gold-light: #c4a96e;
     --rust: #8b3a2a;
-    --mid: #6b6560;
-    --rule: #d4cdc3;
+    --mid: #93a3a8;
+    --rule: rgba(147,163,168,0.16);
+    --ink-warm: linear-gradient(165deg, #251e17 0%, #1a1512 100%);
+    --ink-deep: linear-gradient(165deg, #120f0c 0%, #0d0b09 100%);
+    --rust-light: #c17a5c;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -24,12 +27,23 @@
   html { scroll-behavior: smooth; }
 
   body {
-    background: var(--warm-white);
-    color: var(--ink);
+    background: var(--ink);
+    color: var(--cream);
     font-family: 'Libre Baskerville', Georgia, serif;
     font-size: 17px;
     line-height: 1.75;
     overflow-x: hidden;
+  }
+
+  html::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    pointer-events: none;
+    opacity: 0.035;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
   /* NAV */
@@ -42,7 +56,7 @@
     justify-content: space-between;
     padding: 0 4rem;
     height: 64px;
-    background: rgba(250, 248, 244, 0.92);
+    background: rgba(26, 23, 20, 0.92);
     backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--rule);
   }
@@ -72,7 +86,7 @@
     transition: color 0.2s;
   }
 
-  .nav-links a:hover { color: var(--ink); }
+  .nav-links a:hover { color: var(--cream); }
 
   /* HERO */
   .hero {
@@ -136,7 +150,7 @@
   .hero-descriptor {
     margin-top: 2rem;
     font-size: 0.95rem;
-    color: rgba(245, 240, 232, 0.55);
+    color: rgba(223, 228, 225, 0.55);
     line-height: 1.9;
     position: relative;
     opacity: 0;
@@ -166,16 +180,16 @@
     letter-spacing: 0.18em;
     text-transform: uppercase;
     text-decoration: none;
-    transition: background 0.2s;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
   }
 
-  .btn-primary:hover { background: var(--gold-light); }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(154,125,74,0.35); }
 
   .btn-ghost {
     display: inline-block;
     padding: 0.75rem 2rem;
-    border: 1px solid rgba(245,240,232,0.25);
-    color: rgba(245,240,232,0.6);
+    border: 1px solid rgba(223, 228, 225,0.25);
+    color: rgba(223, 228, 225,0.6);
     font-family: 'Inconsolata', monospace;
     font-size: 0.72rem;
     letter-spacing: 0.18em;
@@ -185,8 +199,10 @@
   }
 
   .btn-ghost:hover {
-    border-color: rgba(245,240,232,0.6);
+    border-color: rgba(223, 228, 225,0.6);
     color: var(--cream);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(0,0,0,0.3);
   }
 
   .hero-right {
@@ -210,7 +226,7 @@
     display: block;
     width: 100%;
     height: auto;
-    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(245, 240, 232, 0.08);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(223, 228, 225, 0.08);
   }
 
   .photo-placeholder {
@@ -242,7 +258,7 @@
     font-size: 0.7rem;
     letter-spacing: 0.15em;
     text-transform: uppercase;
-    color: rgba(245, 240, 232, 0.5);
+    color: rgba(223, 228, 225, 0.5);
     text-align: center;
   }
 
@@ -261,7 +277,7 @@
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
     font-size: 1.05rem;
-    color: rgba(245, 240, 232, 0.75);
+    color: rgba(223, 228, 225, 0.75);
     line-height: 1.6;
   }
 
@@ -285,13 +301,14 @@
     --jg-teal-light: #7fc0d3;
     --jg-cream: #dfe7d8;
     background:
+      radial-gradient(ellipse at 50% 0%, rgba(154,125,74,0.05) 0%, transparent 35%),
       radial-gradient(ellipse at 15% 15%, rgba(74,149,171,0.18) 0%, transparent 55%),
       radial-gradient(ellipse at 85% 85%, rgba(74,149,171,0.12) 0%, transparent 55%),
       linear-gradient(160deg, var(--jg-navy) 0%, var(--jg-navy-deep) 100%);
     color: var(--jg-cream);
     padding: 5rem;
-    border-top: 1px solid var(--jg-teal);
-    border-bottom: 1px solid var(--jg-teal);
+    border-top: 1px solid rgba(154,125,74,0.18);
+    border-bottom: 1px solid rgba(74,149,171,0.2);
     position: relative;
     overflow: hidden;
   }
@@ -389,11 +406,12 @@
 
   /* ABOUT STRIP */
   .about-strip {
-    background: var(--cream);
-    border-top: 1px solid var(--rule);
-    border-bottom: 1px solid var(--rule);
+    background: var(--ink-warm);
     padding: 5rem;
+    position: relative;
   }
+
+  .about-strip .section-label { color: var(--gold-light); }
 
   .about-strip-inner {
     max-width: 1300px;
@@ -416,7 +434,7 @@
   .about-text p {
     font-size: 1.1rem;
     line-height: 1.85;
-    color: var(--ink);
+    color: rgba(223, 228, 225, 0.78);
     margin-bottom: 1.25rem;
   }
 
@@ -448,12 +466,14 @@
     font-size: 0.68rem;
     letter-spacing: 0.15em;
     text-transform: uppercase;
-    color: var(--mid);
+    color: rgba(223, 228, 225, 0.45);
   }
 
   /* BOOKS */
   .books-section {
     padding: 6rem 5rem;
+    position: relative;
+    background: var(--ink-deep);
   }
 
   .section-header {
@@ -482,7 +502,7 @@
     transition: color 0.2s;
   }
 
-  .section-link:hover { color: var(--ink); }
+  .section-link:hover { color: var(--cream); }
 
   .books-grid {
     display: grid;
@@ -505,10 +525,10 @@
     justify-content: center;
     position: relative;
     overflow: hidden;
-    transition: transform 0.3s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
   }
 
-  .book-card:hover .book-cover { transform: translateY(-4px); }
+  .book-card:hover .book-cover { transform: translateY(-4px); box-shadow: 0 20px 34px rgba(0,0,0,0.45), 0 0 0 1px rgba(154,125,74,0.18); }
 
   .book-cover-inner {
     padding: 2rem;
@@ -555,7 +575,7 @@
     font-family: 'Inconsolata', monospace;
     font-size: 0.68rem;
     letter-spacing: 0.15em;
-    color: var(--gold);
+    color: var(--rust-light);
     margin-top: -0.5rem;
   }
 
@@ -572,12 +592,12 @@
   }
 
   .writing-section .section-title { color: var(--cream); }
-  .writing-section .section-header { border-bottom-color: rgba(245,240,232,0.12); }
+  .writing-section .section-header { border-bottom-color: rgba(223, 228, 225,0.12); }
 
   .columns-grid {
     display: flex;
     flex-direction: column;
-    border-top: 1px solid rgba(245,240,232,0.08);
+    border-top: 1px solid rgba(223, 228, 225,0.08);
   }
 
   .col-row {
@@ -587,7 +607,7 @@
     gap: 2rem;
     padding: 1.65rem 0 1.65rem 1rem;
     margin-left: -1rem;
-    border-bottom: 1px solid rgba(245,240,232,0.08);
+    border-bottom: 1px solid rgba(223, 228, 225,0.08);
     border-left: 2px solid transparent;
     text-decoration: none;
     color: inherit;
@@ -596,7 +616,7 @@
   }
 
   .col-row:hover {
-    background: rgba(245,240,232,0.04);
+    background: rgba(223, 228, 225,0.04);
     border-left-color: var(--gold);
   }
 
@@ -608,9 +628,9 @@
     font-family: 'Inconsolata', monospace;
     font-size: 0.68rem;
     letter-spacing: 0.1em;
-    color: rgba(245,240,232,0.35);
+    color: rgba(223, 228, 225,0.35);
     white-space: nowrap;
-    border-right: 1px solid rgba(245,240,232,0.12);
+    border-right: 1px solid rgba(223, 228, 225,0.12);
     padding-right: 1.5rem;
   }
 
@@ -658,15 +678,15 @@
     height: 38px;
     padding: 0;
     background: transparent;
-    border: 1px solid rgba(245,240,232,0.15);
-    color: rgba(245,240,232,0.4);
+    border: 1px solid rgba(223, 228, 225,0.15);
+    color: rgba(223, 228, 225,0.4);
     cursor: pointer;
     transition: border-color 0.2s, color 0.2s;
     border-radius: 2px;
   }
   .tweet-btn:hover {
-    border-color: rgba(245,240,232,0.5);
-    color: rgba(245,240,232,0.8);
+    border-color: rgba(223, 228, 225,0.5);
+    color: rgba(223, 228, 225,0.8);
   }
   .tweet-btn svg {
     width: 12px;
@@ -712,13 +732,14 @@
   /* SPEAKING */
   .speaking-section {
     padding: 6rem 5rem;
-    background: var(--cream);
+    background: var(--ink-warm);
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 5rem;
     align-items: center;
   }
 
+  .speaking-section .section-label { color: var(--gold-light); }
   .speaking-text .section-label { margin-bottom: 1.5rem; }
 
   .speaking-heading {
@@ -727,10 +748,11 @@
     font-weight: 300;
     line-height: 1.2;
     margin-bottom: 1.5rem;
+    color: var(--cream);
   }
 
   .speaking-body {
-    color: var(--mid);
+    color: rgba(223, 228, 225, 0.6);
     line-height: 1.85;
     margin-bottom: 2rem;
     font-size: 0.95rem;
@@ -747,7 +769,7 @@
     align-items: flex-start;
     gap: 1rem;
     font-size: 0.88rem;
-    color: var(--mid);
+    color: rgba(223, 228, 225, 0.65);
   }
 
   .topic-dot {
@@ -760,7 +782,9 @@
   }
 
   .speaking-visual {
-    background: var(--ink);
+    background: linear-gradient(160deg, rgba(223, 228, 225,0.05) 0%, rgba(223, 228, 225,0) 100%), #0f0c0a;
+    border: 1px solid rgba(223, 228, 225,0.08);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.35);
     padding: 3.5rem;
     position: relative;
     overflow: hidden;
@@ -798,8 +822,8 @@
 
   /* FOOTER */
   footer {
-    background: var(--ink);
-    border-top: 1px solid rgba(245,240,232,0.08);
+    background: var(--ink-deep);
+    border-top: 1px solid rgba(223, 228, 225,0.08);
     padding: 3.5rem 5rem;
     display: flex;
     justify-content: space-between;
@@ -827,7 +851,7 @@
     font-size: 0.68rem;
     letter-spacing: 0.15em;
     text-transform: uppercase;
-    color: rgba(245,240,232,0.4);
+    color: rgba(223, 228, 225,0.4);
     text-decoration: none;
     transition: color 0.2s;
   }
@@ -838,7 +862,7 @@
     font-family: 'Inconsolata', monospace;
     font-size: 0.65rem;
     letter-spacing: 0.1em;
-    color: rgba(245,240,232,0.25);
+    color: rgba(223, 228, 225,0.25);
     width: 100%;
   }
 
@@ -940,7 +964,7 @@
     position: fixed;
     top: 64px;
     left: 0; right: 0;
-    background: var(--warm-white);
+    background: var(--ink);
     border-bottom: 1px solid var(--rule);
     padding: 1.5rem 2rem 2rem;
     z-index: 99;
@@ -956,7 +980,7 @@
     font-size: 0.85rem;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--ink);
+    color: var(--cream);
     text-decoration: none;
     padding: 0.9rem 0;
     border-bottom: 1px solid var(--rule);
@@ -1092,16 +1116,16 @@
       <p class="photo-caption">Howard W. French</p>
     </div>
     <blockquote class="hero-right-quote">
-      <p>"A magisterial account… a towering achievement."</p>
-      <cite>Publishers Weekly, starred review — <em>The Second Emancipation</em></cite>
+      <p>"It would be as impossible to overstate the importance of Nkrumah as it would be to overstate the brilliance of this study. For too many, Africa as a whole remains an enigma. Howard W. French's masterwork clarifies the continent, both its history and the backstory to its current conflicts, with remarkable precision."</p>
+      <cite>Greg Grandin, Pulitzer Prize winner — <em>The Second Emancipation</em></cite>
     </blockquote>
     <blockquote class="hero-right-quote" style="margin-top:1.5rem; opacity:0; animation: fadeUp 0.8s ease forwards 1.2s;">
-      <p>"He may have made his name as a journalist, but he is a historian now… Howard's status as a leading historian of the African world is now inarguable."</p>
-      <cite>Africa In the World — <em>The Second Emancipation</em></cite>
+      <p>"An original, provocative, and important work of history…With meticulous research and crisp writing, Howard W. French helps us see and understand the modern world anew. An extraordinary achievement."</p>
+      <cite>Jonathan Eig, Pulitzer Prize winner — <em>The Second Emancipation</em></cite>
     </blockquote>
     <blockquote class="hero-right-quote" style="margin-top:1.5rem; opacity:0; animation: fadeUp 0.8s ease forwards 1.4s;">
-      <p>"French writes with the elegance you would expect from a distinguished foreign correspondent, and with the passion of someone deeply committed to providing a corrective. This is not a comfortable or comforting read, but it is beautifully done; a masterpiece even."</p>
-      <cite>The Guardian</cite>
+      <p>"Nkrumah's odyssey is the subject of Howard W. French's riveting new book…Nkrumah paralleled Mahatma Gandhi and Martin Luther King Jr. in his reach and influence…French's book reads as history told in the present tense, at once enthralling and devastating."</p>
+      <cite>Vivien Chang, Los Angeles Review of Books — <em>The Second Emancipation</em></cite>
     </blockquote>
   </div>
 </section>
@@ -1150,7 +1174,7 @@
       </div>
     </div>
     <div style="margin-top:2.5rem">
-      <a href="howard-french-about.html" style="display:inline-block; padding:0.75rem 2rem; border:1px solid var(--rule); color:var(--mid); font-family:'Inconsolata',monospace; font-size:0.72rem; letter-spacing:0.18em; text-transform:uppercase; text-decoration:none; transition:all 0.2s;" onmouseover="this.style.borderColor='var(--ink)';this.style.color='var(--ink)'" onmouseout="this.style.borderColor='var(--rule)';this.style.color='var(--mid)'">About Howard →</a>
+      <a href="howard-french-about.html" class="btn-ghost">About Howard →</a>
     </div>
   </div>
   </div>
@@ -1290,7 +1314,7 @@
       <div class="topic-item"><div class="topic-dot"></div><span>The ethics and practice of foreign correspondence</span></div>
     </div>
     <div style="margin-top:2.5rem">
-      <button onclick="document.getElementById('speakingModal').style.display='flex'" class="btn-primary" style="color:var(--cream); display:inline-block; background:var(--ink); border:none; cursor:pointer;">Inquire About Speaking</button>
+      <button onclick="document.getElementById('speakingModal').style.display='flex'" class="btn-primary" style="display:inline-block; border:none; cursor:pointer;">Inquire About Speaking</button>
     </div>
   </div>
   <div class="speaking-visual reveal">
@@ -1348,29 +1372,29 @@
 
 <!-- SPEAKING INQUIRY MODAL -->
 <div id="speakingModal" style="display:none; position:fixed; inset:0; background:rgba(26,23,20,0.75); z-index:1000; align-items:center; justify-content:center; padding:1rem;">
-  <div style="background:var(--warm-white); max-width:520px; width:100%; padding:3rem; position:relative; font-family:'Libre Baskerville',Georgia,serif;">
+  <div style="background:var(--ink); max-width:520px; width:100%; padding:3rem; position:relative; font-family:'Libre Baskerville',Georgia,serif; border:1px solid rgba(223,228,225,0.08);">
     <button onclick="document.getElementById('speakingModal').style.display='none'" style="position:absolute; top:1.25rem; right:1.5rem; background:none; border:none; cursor:pointer; font-size:1.4rem; color:var(--mid); line-height:1;">×</button>
     <div style="font-family:'Inconsolata',monospace; font-size:0.7rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--gold); margin-bottom:0.75rem;">Contact</div>
-    <h2 style="font-family:'Cormorant Garamond',serif; font-weight:300; font-size:2rem; margin-bottom:2rem; color:var(--ink);">Get in Touch</h2>
+    <h2 style="font-family:'Cormorant Garamond',serif; font-weight:300; font-size:2rem; margin-bottom:2rem; color:var(--cream);">Get in Touch</h2>
 
     <div style="display:flex; flex-direction:column; gap:1.25rem;">
       <div>
         <label style="display:block; font-family:'Inconsolata',monospace; font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--mid); margin-bottom:0.4rem;">Name</label>
-        <input id="si-name" type="text" style="width:100%; padding:0.65rem 0.75rem; border:1px solid var(--rule); background:var(--cream); font-family:'Libre Baskerville',Georgia,serif; font-size:0.9rem; color:var(--ink); outline:none;">
+        <input id="si-name" type="text" style="width:100%; padding:0.65rem 0.75rem; border:1px solid var(--rule); background:rgba(223,228,225,0.05); font-family:'Libre Baskerville',Georgia,serif; font-size:0.9rem; color:var(--cream); outline:none;">
       </div>
       <div>
         <label style="display:block; font-family:'Inconsolata',monospace; font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--mid); margin-bottom:0.4rem;">Email Address</label>
-        <input id="si-email" type="email" style="width:100%; padding:0.65rem 0.75rem; border:1px solid var(--rule); background:var(--cream); font-family:'Libre Baskerville',Georgia,serif; font-size:0.9rem; color:var(--ink); outline:none;">
+        <input id="si-email" type="email" style="width:100%; padding:0.65rem 0.75rem; border:1px solid var(--rule); background:rgba(223,228,225,0.05); font-family:'Libre Baskerville',Georgia,serif; font-size:0.9rem; color:var(--cream); outline:none;">
       </div>
       <div>
         <label style="display:block; font-family:'Inconsolata',monospace; font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--mid); margin-bottom:0.4rem;">Subject</label>
-        <input id="si-subject" type="text" style="width:100%; padding:0.65rem 0.75rem; border:1px solid var(--rule); background:var(--cream); font-family:'Libre Baskerville',Georgia,serif; font-size:0.9rem; color:var(--ink); outline:none;">
+        <input id="si-subject" type="text" style="width:100%; padding:0.65rem 0.75rem; border:1px solid var(--rule); background:rgba(223,228,225,0.05); font-family:'Libre Baskerville',Georgia,serif; font-size:0.9rem; color:var(--cream); outline:none;">
       </div>
       <div>
         <label style="display:block; font-family:'Inconsolata',monospace; font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--mid); margin-bottom:0.4rem;">Message</label>
-        <textarea id="si-message" rows="5" style="width:100%; padding:0.65rem 0.75rem; border:1px solid var(--rule); background:var(--cream); font-family:'Libre Baskerville',Georgia,serif; font-size:0.9rem; color:var(--ink); outline:none; resize:vertical;"></textarea>
+        <textarea id="si-message" rows="5" style="width:100%; padding:0.65rem 0.75rem; border:1px solid var(--rule); background:rgba(223,228,225,0.05); font-family:'Libre Baskerville',Georgia,serif; font-size:0.9rem; color:var(--cream); outline:none; resize:vertical;"></textarea>
       </div>
-      <button onclick="sendInquiry()" style="margin-top:0.5rem; padding:0.75rem 2rem; background:var(--ink); color:var(--cream); font-family:'Inconsolata',monospace; font-size:0.72rem; letter-spacing:0.18em; text-transform:uppercase; border:none; cursor:pointer; align-self:flex-start; transition:background 0.2s;">Send Inquiry</button>
+      <button onclick="sendInquiry()" style="margin-top:0.5rem; padding:0.75rem 2rem; background:var(--gold); color:var(--ink); font-family:'Inconsolata',monospace; font-size:0.72rem; letter-spacing:0.18em; text-transform:uppercase; border:none; cursor:pointer; align-self:flex-start; transition:background 0.2s;">Send Inquiry</button>
     </div>
   </div>
 </div>
